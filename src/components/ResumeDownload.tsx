@@ -1,13 +1,12 @@
 import React from 'react';
-import '../assets/styles/ResumeDownload.scss';
 import { FaDownload } from 'react-icons/fa';
 
 function ResumeDownload() {
   return (
     <div className="resume-download-section">
-      <h2>📄 Download My Resume</h2>
+      <h2>Download my resume</h2>
       <a
-        href="/MedhaPatil_Resume.pdf"
+        href={process.env.PUBLIC_URL + '/MedhaPatil_Resume.pdf'}
         download="MedhaPatil_Resume"
         className="download-btn"
       >

@@ -1,8 +1,5 @@
 // src/components/Education.tsx
 import React from "react";
-import '../assets/styles/Education.scss';
-import SchoolIcon from '@mui/icons-material/School';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 
 function Education() {
   return (

@@ -1,118 +1,54 @@
-import React, { useEffect, useState } from "react";
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import CssBaseline from '@mui/material/CssBaseline';
-import Divider from '@mui/material/Divider';
-import Drawer from '@mui/material/Drawer';
-import IconButton from '@mui/material/IconButton';
-import List from '@mui/material/List';
-import ListIcon from '@mui/icons-material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
+import React, { useEffect, useState } from 'react';
 import MenuIcon from '@mui/icons-material/Menu';
-import Toolbar from '@mui/material/Toolbar';
+import CloseIcon from '@mui/icons-material/Close';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 
-const drawerWidth = 240;
-const navItems = [
-  ['Summary', 'summary'],
-  ['Skills', 'expertise'],
-  ['Education', 'education'],
-  ['History', 'history'],
-  ['Projects', 'projects'],
-  ['Miscellaneous', 'miscellaneous'],
-  ['Contact', 'contact']
-];
+const navItems = [['About','summary'],['Lab','lab'],['Work','projects'],['Experience','history'],['Skills','expertise'],['Education','education'],['More','miscellaneous'],['Contact','contact']];
 
 function Navigation() {
-  const [mobileOpen, setMobileOpen] = useState<boolean>(false);
-  const [scrolled, setScrolled] = useState<boolean>(false);
+  const [open,setOpen] = useState(false);
+  const [active,setActive] = useState('');
+  const [progress,setProgress] = useState(0);
 
-  const handleDrawerToggle = () => {
-    setMobileOpen((prevState) => !prevState);
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const navbar = document.getElementById("navigation");
-      if (navbar) {
-        const isScrolled = window.scrollY > navbar.clientHeight;
-        setScrolled(isScrolled);
-      }
+  useEffect(()=>{
+    let frame = 0;
+    const update = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const scroll = Math.max(0, window.scrollY);
+      setProgress(height > 0 ? Math.min(100, scroll / height * 100) : 0);
+      const header = document.querySelector('.site-header')?.getBoundingClientRect().height || 72;
+      const line = header + Math.min(160,window.innerHeight * .25);
+      let current = '';
+      navItems.forEach(([,id])=>{
+        const section = document.getElementById(id);
+        if(section && section.getBoundingClientRect().top <= line) current = id;
+      });
+      if(height>0 && scroll>=height-8) current='contact';
+      setActive(current);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (section: string) => {
-    const target = document.getElementById(section);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const drawer = (
-    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
-      <p className="mobile-menu-top"><ListIcon />Menu</p>
-      <Divider />
-      <List>
-        {navItems.map((item) => (
-          <ListItem key={item[0]} disablePadding>
-            <ListItemButton sx={{ textAlign: 'center' }} onClick={() => scrollToSection(item[1])}>
-              <ListItemText primary={item[0]} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-    </Box>
-  );
+    const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update);};
+    update();
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
+    return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);observer?.disconnect();cancelAnimationFrame(frame);};
+  },[]);
 
   return (
-    <Box sx={{ display: 'flex' }}>
-      <CssBaseline />
-      <AppBar component="nav" id="navigation" className={`navbar-fixed-top${scrolled ? ' scrolled' : ''}`}>
-        <Toolbar className='navigation-bar' sx={{ display: 'flex', justifyContent: 'space-between' }}>
-  <IconButton
-    color="inherit"
-    aria-label="open drawer"
-    edge="start"
-    onClick={handleDrawerToggle}
-    sx={{ mr: 2, display: { sm: 'none' } }}
-  >
-    <MenuIcon />
-  </IconButton>
-
-  {/* This spacer pushes content to the right */}
-  <Box sx={{ flexGrow: 1 }} />
-
-  {/* Navigation items aligned to the right */}
-  <Box sx={{ display: { xs: 'none', sm: 'flex' }, gap: 2 }}>
-    {navItems.map((item) => (
-      <Button key={item[0]} onClick={() => scrollToSection(item[1])} sx={{ color: '#fff' }}>
-        {item[0]}
-      </Button>
-    ))}
-  </Box>
-</Toolbar>
-
-      </AppBar>
-      <nav>
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            display: { xs: 'block', sm: 'none' },
-            '& .MuiDrawer-paper': { boxSizing: 'border-box', width: drawerWidth },
-          }}
-        >
-          {drawer}
-        </Drawer>
-      </nav>
-    </Box>
+    <>
+      <header className="site-header">
+        <nav className="site-nav" aria-label="Main navigation">
+          <a className="brand" href="#top" onClick={()=>setOpen(false)}><span className="brand-mark">MP</span><span>Medha Patil</span></a>
+          <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="nav-links" aria-label={open?'Close navigation':'Open navigation'} onClick={()=>setOpen(!open)}>{open?<CloseIcon/>:<MenuIcon/>}</button>
+          <div id="nav-links" className={'nav-links'+(open?' is-open':'')} onKeyDown={e=>{if(e.key==='Escape')setOpen(false);}}>
+            {navItems.map(([label,id])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}
+          </div>
+        </nav>
+        <div className="reading-progress" aria-hidden="true" style={{transform:'scaleX('+progress/100+')'}}/>
+      </header>
+      {progress>9 && <a className="back-top" href="#top" aria-label="Back to top"><KeyboardArrowUpIcon/></a>}
+    </>
   );
 }
-
 export default Navigation;

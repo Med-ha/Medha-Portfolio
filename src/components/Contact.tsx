@@ -1,5 +1,4 @@
-import React, { useRef, useState } from 'react';
-import '../assets/styles/Contact.scss';
+import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -16,53 +15,61 @@ function Contact() {
   const [emailError, setEmailError] = useState<boolean>(false);
   const [messageError, setMessageError] = useState<boolean>(false);
 
-  const form = useRef();
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [feedback, setFeedback] = useState('');
 
-  const sendEmail = (e: any) => {
+  const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
 
-    setNameError(name === '');
-    setEmailError(email === '');
-    setMessageError(message === '');
+    const senderName = name.trim();
+    const senderEmail = email.trim();
+    const senderMessage = message.trim();
+    const invalidEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail);
+    setNameError(!senderName);
+    setEmailError(invalidEmail);
+    setMessageError(!senderMessage);
+    setStatus('idle');
+    setFeedback('');
+    if (!senderName || invalidEmail || !senderMessage) return;
 
-  
+    const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+    const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus('error');
+      setFeedback('The contact form is temporarily unavailable. Please connect with me on LinkedIn.');
+      return;
+    }
 
-     if (name !== '' && email !== '' && message !== '') {
-       var templateParams = {
-         name: name,
-         email: email,
-         message: message
-       };
-
-       console.log(templateParams);
-       emailjs.send(
-  process.env.REACT_APP_EMAILJS_SERVICE_ID!,
-  process.env.REACT_APP_EMAILJS_TEMPLATE_ID!,
-  templateParams,
-  process.env.REACT_APP_EMAILJS_PUBLIC_KEY!
-).then(
-         (response) => {
-           console.log('SUCCESS!', response.status, response.text);
-         },
-         (error) => {
-           console.log('FAILED...', error);
-         },
-       );
-       setName('');
-       setEmail('');
-       setMessage('');
-     }
+    setStatus('sending');
+    try {
+      await emailjs.send(serviceId, templateId, {
+        name: senderName,
+        email: senderEmail,
+        message: senderMessage
+      }, publicKey);
+      setName('');
+      setEmail('');
+      setMessage('');
+      setStatus('success');
+      setFeedback('Thanks for reaching out! Your message was sent.');
+    } catch {
+      setStatus('error');
+      setFeedback('Your message could not be sent. Please try again or connect with me on LinkedIn.');
+    }
   };
 
   return (
     <div id="contact">
       <div className="items-container">
         <div className="contact_wrapper">
-          <h1>Contact Me</h1>
+          <h1>Let’s connect</h1>
+          <p>Reach out about robotics, engineering opportunities or collaborations.</p>
 
           <Box
-            ref={form}
             component="form"
+            onSubmit={sendEmail}
             noValidate
             autoComplete="off"
             className='contact-form'
@@ -70,6 +77,7 @@ function Contact() {
             <div className='form-flex'>
               <TextField
                 required
+                disabled={status === 'sending'}
                 label="Your Name"
                 placeholder="What's your name?"
                 value={name}
@@ -85,12 +93,14 @@ function Contact() {
               />
               <TextField
                 required
+                disabled={status === 'sending'}
                 label="Email"
+                type="email"
                 placeholder="How can I reach you?"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 error={emailError}
-                helperText={emailError ? "Please enter your email" : ""}
+                helperText={emailError ? "Please enter a valid email address" : ""}
                 InputProps={{
                   style: { color: 'black', backgroundColor: 'white' }
                 }}
@@ -101,6 +111,7 @@ function Contact() {
             </div>
             <TextField
               required
+                disabled={status === 'sending'}
               label="Message"
               placeholder="Send me any inquiries or questions"
               multiline
@@ -117,9 +128,12 @@ function Contact() {
                 style: { color: '#5000ca' }
               }}
             />
-            <Button variant="contained" endIcon={<SendIcon />} onClick={sendEmail}>
-              Send
-            </Button>
+            <div className="contact-submit-row">
+              {feedback && <p className={'contact-feedback ' + (status === 'error' ? 'error' : 'success')} role={status === 'error' ? 'alert' : 'status'}>{feedback}{status === 'error' && <> <a href="https://www.linkedin.com/in/medha-patil/" target="_blank" rel="noreferrer">LinkedIn</a></>}</p>}
+              <Button type="submit" variant="contained" endIcon={<SendIcon />} disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send'}
+              </Button>
+            </div>
           </Box>
         </div>
       </div>

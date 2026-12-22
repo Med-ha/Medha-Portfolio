@@ -1,39 +1,32 @@
-import React, { useEffect } from "react";
+import React from 'react';
 import Summary from './components/Summary';
 import Education from './components/Education';
 import Miscellaneous from './components/Miscellaneous';
 import ResumeDownload from './components/ResumeDownload';
-import {
-  Main,
-  Timeline,
-  Expertise,
-  Project,
-  Contact,
-  Navigation,
-  Footer,
-} from "./components";
-import FadeIn from './components/FadeIn';
+import {Main, Timeline, Expertise, Project, Contact, Navigation, Footer} from './components';
 import './index.scss';
+import ScrollMotion from './components/ScrollMotion';
+import RobotLab from './components/RobotLab';
+import './creative.scss';
 
 function App() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-  }, []);
-
   return (
-    <div className="main-container dark-mode"> {/* Only dark mode now */}
+    <div className="main-container dark-mode">
+      <a className="skip-link" href="#summary">Skip to content</a>
       <Navigation />
-      <FadeIn transitionDuration={700}>
+      <ScrollMotion />
+      <main>
         <Main />
         <Summary />
+        <RobotLab />
+        <Project />
+        <Timeline />
         <Expertise />
         <Education />
-        <Timeline />
-        <Project />
         <Miscellaneous />
         <ResumeDownload />
         <Contact />
-      </FadeIn>
+      </main>
       <Footer />
     </div>
   );

@@ -143,3 +143,7 @@
   }
 
 }
+
+.projects-section .project-entry.text-only .project-details { max-width: 100%; }
+.projects-section .project-entry .project-image iframe { max-width: 100%; aspect-ratio: 16 / 9; height: auto; }
+@media (max-width: 768px) { .projects-section .project-entry .project-image { width: 100%; } }

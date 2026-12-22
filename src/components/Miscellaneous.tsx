@@ -1,8 +1,5 @@
 import React from "react";
-import '../assets/styles/Miscellaneous.scss';
 import Humanoid from '../assets/images/Humanoid.png';
-import Lottie from "lottie-react";
-import robot from "../assets/lottie/Anima Bot.json";
 
 
 const items = [
@@ -42,9 +39,7 @@ function Miscellaneous() {
   return (
     <div className="misc-section" id="miscellaneous">
 
-	<div className="floating_mis">
-  	<Lottie animationData={robot} loop={true} style={{ width: 180, height: 180 }} />
-	</div>
+	
 
       <h1>Miscellaneous Projects</h1>
       <div className="misc-gallery">
@@ -57,6 +52,7 @@ function Miscellaneous() {
               </video>
             ) : item.type === 'youtube' ? (
               <iframe
+                loading="lazy"
                 width="100%"
                 height="200"
                 src={item.media}

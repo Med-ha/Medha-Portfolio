@@ -1,91 +1,49 @@
-import React from "react";
-import '@fortawesome/free-regular-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBriefcase } from '@fortawesome/free-solid-svg-icons';
-import { VerticalTimeline, VerticalTimelineElement }  from 'react-vertical-timeline-component';
-import 'react-vertical-timeline-component/style.min.css';
-import '../assets/styles/Timeline.scss'
-import Lottie from "lottie-react";
-import drone from "../assets/lottie/Drone.json";
-
+import React from 'react';
+const roles = [
+  {
+    "date": "Oct. 2025 - Present",
+    "title": "Robotics Software Engineer",
+    "company": "EV Bots, Inc., Chattanooga, TN",
+    "description": "Lead technical development of an autonomous drone charging platform, integrating alignment, sensing and charging subsystems. Design synchronized multi-actuator positioning mechanisms and own electronics and hardware–software integration for a pilot-stage vehicle inspection robot. Contribute to robotic arm, mobile base and docking integration for EV charging, and troubleshoot perception, control and actuation interfaces."
+  },
+  {
+    "date": "Feb. 2024 - Mar. 2025",
+    "title": "Teaching Assistant",
+    "company": "Drexel University, Philadelphia, PA",
+    "description": "Senior Design, Fluid Systems, Renewable Energy, Graphical Communication (CAD), C++ Programming and Arduino"
+  },
+  {
+    "date": "Jun. 2024 - Dec. 2024",
+    "title": "Software Engineer Intern",
+    "company": "Raptor Defense Company, Philadelphia, PA",
+    "description": "Embedded Software, Navigation Systems, Research"
+  },
+  {
+    "date": "May 2024 - Sept. 2024",
+    "title": "Graduate Research Assistant",
+    "company": "Drexel University, Philadelphia, PA",
+    "description": "Industrial Manufacturing Workcell, ROS2, 2D IFM, 6-DOF Robot, Educational Research"
+  },
+  {
+    "date": "Apr. 2022 - Aug. 2023",
+    "title": "Embedded Systems Intern",
+    "company": "H3 Sciences, Pune, India",
+    "description": "IOT Systems, Product Development, Circuit and CAD Design"
+  },
+  {
+    "date": "Oct. 2021 - Mar. 2022",
+    "title": "Jr. Robotics Engineer- SW/HW (Intern)",
+    "company": "GTQ Defence Systems, Pune, India",
+    "description": "Embedded Systems, Robot Design, NVIDIA Jetson"
+  }
+];
 function Timeline() {
-
-  return (
-    <div id="history">
-      <div className="items-container">
-
-	<div className="floating_timeline">
-  	<Lottie animationData={drone} loop={true} style={{ width: 180, height: 180 }} />
-	</div> 
-
-        <h1 className="section-title">Career History</h1>
-        <VerticalTimeline>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            contentStyle={{ background: 'white', color: 'rgb(39, 40, 34)' }}
-            contentArrowStyle={{ borderRight: '7px solid  white' }}
-            date="Feb. 2024 - Mar. 2025"
-            iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
-            icon={<FontAwesomeIcon icon={faBriefcase} />}
-          >
-            <h3 className="vertical-timeline-element-title">Teaching Assistant</h3>
-            <h4 className="vertical-timeline-element-subtitle">Drexel University, Philadelphia, PA</h4>
-            <p>
-              Senior Design, Fluid Systems, Renewable Energy, Graphical Communication (CAD), C+ Programming and Arduino
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            date="Jun. 2024 - Dec. 2024"
-            iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
-            icon={<FontAwesomeIcon icon={faBriefcase} />}
-          >
-            <h3 className="vertical-timeline-element-title">Software Engineer Intern</h3>
-            <h4 className="vertical-timeline-element-subtitle">Raptor Defense Company, Philadelphia, PA</h4>
-            <p>
-              Embedded Software, Navigation Systems, Research
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            date="May 2024 - Sept. 2024"
-            iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
-            icon={<FontAwesomeIcon icon={faBriefcase} />}
-          >
-            <h3 className="vertical-timeline-element-title">Graduate Research Assistant</h3>
-            <h4 className="vertical-timeline-element-subtitle">Drexel University, Philadelphia, PA</h4>
-            <p>
-              Industrial Manufacturing Workcell, ROS2, 2D IFM, 6-DOF Robot, Educational Research
-            </p>
-          </VerticalTimelineElement>
-          <VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            date="Apr. 2022 - Aug. 2023"
-            iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
-            icon={<FontAwesomeIcon icon={faBriefcase} />}
-          >
-            <h3 className="vertical-timeline-element-title">Embedded Systems Intern</h3>
-            <h4 className="vertical-timeline-element-subtitle">H3 Sciences, Pune, India</h4>
-            <p>
-              IOT Systems, Product Development, Circuit and CAD Design
-            </p>
-          </VerticalTimelineElement>
-	<VerticalTimelineElement
-            className="vertical-timeline-element--work"
-            date="Oct. 2021 - Mar. 2022"
-            iconStyle={{ background: '#5000ca', color: 'rgb(39, 40, 34)' }}
-            icon={<FontAwesomeIcon icon={faBriefcase} />}
-          >
-            <h3 className="vertical-timeline-element-title">Jr. Robotics Engineer- SW/HW (Intern)</h3>
-            <h4 className="vertical-timeline-element-subtitle">GTQ Defence Systems, Pune, India</h4>
-            <p>
-              Embedded Systems, Robot Design, NVIDIA Jetson
-            </p>
-          </VerticalTimelineElement>
-        </VerticalTimeline>
-      </div>
-    </div>
-  );
+  return <section className="section-shell" id="history">
+    <h2 className="section-title">Experience</h2>
+    <div className="career-list">{roles.map(role=><article className="career-row" key={role.title}>
+      <div className="career-date">{role.date}</div>
+      <div className="career-info"><h3>{role.title}</h3><h4>{role.company}</h4><p>{role.description}</p></div>
+    </article>)}</div>
+  </section>;
 }
-
 export default Timeline;

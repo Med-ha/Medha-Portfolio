@@ -1,5 +1,4 @@
 import React from 'react';
-import '../assets/styles/Expertise.scss';
 import '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRobot, faCode, faMicrochip, faCube, faScrewdriver, faStar } from '@fortawesome/free-solid-svg-icons';
@@ -7,34 +6,34 @@ import Chip from '@mui/material/Chip';
 
 const skills = [
   {
-    category: '🤖 Robotics Stack',
+    category: 'Robotics Stack',
     icon: faRobot,
-    tools: ['ROS', 'Gazebo', 'Rviz', 'Hector SLAM']
+    tools: ['ROS 1 / ROS 2', 'Nav2', 'MoveIt 2', 'SLAM', 'Localization', 'Sensor Fusion', 'Motion Planning', 'RTK-GNSS']
   },
   {
-    category: '💻 Programming',
+    category: 'Programming',
     icon: faCode,
     tools: ['Python', 'C/C++', 'Embedded C', 'MATLAB']
   },
   {
-    category: '🧰 Embedded + Hardware',
+    category: 'Embedded + Hardware',
     icon: faMicrochip,
-    tools: ['Arduino', 'ESP32', 'Jetson Nano', 'Raspberry Pi', 'IoT Systems']
+    tools: ['Arduino', 'Arduino Opta', 'ESP32', 'NVIDIA Jetson', 'Raspberry Pi', 'CAN', 'UART', 'SPI', 'I²C', 'Ethernet']
   },
   {
-    category: '🛠️ CAD + Simulation',
+    category: 'CAD + Simulation',
     icon: faCube,
-    tools: ['SolidWorks', 'Inventor Professional', 'Circuit Design']
+    tools: ['SolidWorks', 'Inventor Professional', 'KiCad', 'Isaac Sim', 'Gazebo', 'RViz']
   },
   {
-    category: '⚙️ Mechatronics & Research',
+    category: 'Mechatronics & Research',
     icon: faScrewdriver,
-    tools: ['Motor Control', 'KUKA', 'Prototyping', 'R&D', 'Technical Documentation']
+    tools: ['Motor Control', 'Actuator Coordination', 'Power Electronics', 'Sensor Integration', 'KUKA', 'Prototyping', 'System Validation']
   },
   {
-    category: '🌸 Soft Skills',
+    category: 'Engineering & Leadership',
     icon: faStar,
-    tools: ['Curious mind', 'Fast learner', 'Creative thinker', 'Team collaborator']
+    tools: ['Technical Leadership', 'Systems Integration', 'BOM Development', 'Troubleshooting', 'Technical Documentation']
   }
 ];
 
