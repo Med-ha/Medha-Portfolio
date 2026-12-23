@@ -157,7 +157,7 @@ const projects: ProjectData[] = [
     mediaType: 'image',
     media: Project3,
     gallery: [p3_2, p3_3, p3_4],
-    paperLink: 'https://thegrenze.com/index.php?display=page&view=journalabstract&absid=2180&id=8'
+    paperLink: 'https://thegrenze.com/download/eyJpdiI6ImdsZy9ib1NVekJCL002aFM1WmpMVmc9PSIsInZhbHVlIjoiUjFPOTMyKzRVUGhxOUdLUDNvZ3VWc281VG9nZEZTUG5QemNWWW1XMWQvcnZ6S3VIZkRTaHJ4QlpXQ2I5cjgwV01HZFVtQzJnOVB4SENvYkdFbkRyM2c9PSIsIm1hYyI6IjlmMjliN2Q1MTdjMTRjYzA4MmVkNjJjY2E4NjgwYWQ4MDNkMDIxMDlkYzIwYmRjMzQzMzk3ODIzZTU0MTViODciLCJ0YWciOiIifQ=='
   },
   {
     title: 'Smart Water Management using IoT',
